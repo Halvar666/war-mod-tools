@@ -21,13 +21,19 @@ jobs:
         with:
           node-version: 22
 
-      - name: Run Mozilla web-ext lint
-        run: npx --yes web-ext@10.6.0 lint --source-dir . --output json
-
       - name: Build XPI
+        run: bash scripts/build.sh
+
+      - name: Prepare lint package
         run: |
-          bash scripts/build.sh
-          sha256sum dist/WMT_2.0.2_AMO_Prep.xpi > dist/SHA256SUMS.txt
+          mkdir -p .ci/extension
+          unzip -q dist/WMT_2.0.2_AMO_Prep.xpi -d .ci/extension
+
+      - name: Run Mozilla web-ext lint
+        run: npx --yes web-ext@10.6.0 lint --source-dir .ci/extension --self-hosted --output json
+
+      - name: Write checksum
+        run: sha256sum dist/WMT_2.0.2_AMO_Prep.xpi > dist/SHA256SUMS.txt
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
