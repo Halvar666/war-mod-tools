@@ -1,0 +1,18 @@
+# Changelog
+
+## 2.0.2 (Public Beta) — AMO preparation
+
+- Prepared the Firefox manifest for Mozilla AMO unlisted/self-distribution.
+- Preserved the existing Gecko add-on ID.
+- Added Firefox's built-in data-collection disclosure for `websiteContent`.
+- Set Firefox 140.0 as the minimum version.
+- Added a stable self-hosted update-manifest URL.
+- Replaced broad `<all_urls>` network observation with host patterns derived from the complete Linkchecker host database (active and obsolete).
+- Removed unused `storage` and `tabs` API permissions.
+- Restricted content-script matches to the HTTPS Warforum origins.
+- No intended changes to moderator-facing behavior or UI.
+
+## 2.0.1 (Public Beta)
+
+- Fixed topic subject handling in MODCP split: preserve `/` instead of leaving `%2F` in the created topic title.
+- Trimmed unwanted leading/trailing whitespace in split subject handling.
