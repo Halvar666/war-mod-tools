@@ -28,7 +28,7 @@ The background script observes request lifecycle events only for the share-host 
 
 ## Build
 
-Requirements: Python 3 and `zip`.
+Requirements: Bash, `zip`, and standard GNU utilities (`cp`, `find`, `touch`, `sha256sum`).
 
 From the repository root:
 
