@@ -985,7 +985,7 @@
     document.body.appendChild(formElm);
 
     const spanTitle = document.createElement("span");
-    spanTitle.innerHTML = `WMT 2.0 BETA ${EXT_VERSION} (base 1.1.7)`;
+    spanTitle.textContent = `WMT 2.0 BETA ${EXT_VERSION} (base 1.1.7)`;
     spanTitle.style.fontWeight = 'bold';
     spanTitle.style.fontSize = 'smaller';
     formElm.appendChild(spanTitle);
@@ -1031,7 +1031,7 @@
     textareaElm.style.borderStyle = 'solid';
     textareaElm.style.borderWidth = '1px';
     textareaElm.className = 'code';
-    textareaElm.innerHTML = grabDeadLinks();
+    textareaElm.value = grabDeadLinks();
 
     // If Linkchecker is still working, we may be missing some dead links.
     // Refresh the textarea ONCE when Linkchecker becomes idle, but only if user hasn't edited and cleaning hasn't started.
@@ -1081,7 +1081,7 @@
     document.body.appendChild(formSettings);
 
     formSettings.innerHTML =
-      `<span style='font-weight: bold; font-size: smaller;'>WMT 2.0 BETA ${EXT_VERSION} - Nastavení</span>\
+      `<span style='font-weight: bold; font-size: smaller;'>WMT 2.0 BETA</span>\
       <input style='font-weight: bold; color: red; background-color: transparent; border: medium none; position: absolute; right: 0px;' value='X' type='button' name='settings_hide'><br>\
       <br>\
       <table border='1' class='forumline' width='100%'>\
@@ -1128,6 +1128,8 @@
       <input type='checkbox' name='split_candidates_enabled'> Navrhovat příspěvky pro rozdělení\
       <br>\
       <input type='checkbox' name='warmt_refresh_enabled'> Obnovit stránku po nahrazení příspěvků`;
+
+    if (formSettings.firstElementChild) formSettings.firstElementChild.textContent = `WMT 2.0 BETA ${EXT_VERSION} - Nastavení`;
 
     document.getElementsByName("settings_hide")[0].addEventListener("click", hideForm, false);
 
@@ -1301,7 +1303,7 @@
 
   function updateProgress() {
     if (unfinishedCounter > 0) {
-      progressLabel.innerHTML = 'Vyčkejte, probíhá zpracování... Zbývá: ' + unfinishedCounter;
+      progressLabel.textContent = 'Vyčkejte, probíhá zpracování... Zbývá: ' + unfinishedCounter;
       setTimeout(updateProgress, 200);
     } else {
       progressLabel.innerHTML = 'OK.';
