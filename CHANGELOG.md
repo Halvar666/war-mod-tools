@@ -2,6 +2,9 @@
 
 ## 2.0.2 (Public Beta) — AMO preparation
 
+- Replaced dynamic UI text assignments through `innerHTML` with `textContent` or form-control `value` where appropriate.
+- Added automated build and Mozilla web-ext lint validation in GitHub Actions.
+
 - Prepared the Firefox manifest for Mozilla AMO unlisted/self-distribution.
 - Preserved the existing Gecko add-on ID.
 - Added Firefox built-in data-collection disclosure for `websiteContent`.
