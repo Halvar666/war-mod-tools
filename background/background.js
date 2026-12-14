@@ -1,0 +1,105 @@
+'use strict';
+
+// WMT EXP: Linkchecker-network-idle detector using host whitelist extracted from W.A.R. Links Checker Premium.
+// Tracks ONLY requests whose hostname matches a known share host (active + obsolete).
+
+const QUIET_DEFAULT_MS = 12000;
+
+// Host whitelist (lowercase domains). Matches exact or any subdomain.
+const HOSTS = new Set(["rapidcloud.cc", "fastupload.io", "upload42.com", "devuploads.com", "qiwi.gg", "transfer.it", "download.gg", "rosefile.net", "uploady.io", "filedot.to", "filedot.top", "yourupload.com", "dbree.me", "hexload.com", "pixeldrain.com", "pixeldra.in", "ufile.io", "fireload.com", "1dl.net", "fastclick.to", "takefile.link", "wrzucaj.pl", "filerice.com", "frdl.io", "frdl.is", "frdl.my", "darkibox.com", "terabytez.org", "fastfile.cc", "gofile.io", "send.cm", "send.now", "hexupload.net", "drop.download", "down.mdiaload.com", "openload.cc", "loadit.io", "fastdrive.io", "xubster.com", "wplik.com", "krakenfiles.com", "fikper.com", "cloud.189.cn", "uploadocean.com", "userupload.net", "pan.lanzou.com", "share.weiyun.com", "lanzous.com", "lanzoui.com", "lanzoux.com", "uploadship.com", "stackstorage.com", "turb.pw", "uploadrar.com", "miui.rahim-soft.com", "fireget.com", "centfile.com", "ddownload.com", "filemia.co", "speed-down.org", "letsupload.to", "gounlimited.to", "mega4up.com", "mega4upload.com", "mega4up.org", "datator.cz", "mixdrop.co", "desiupload.to", "desiupload.co", "uploadev.org", "usersdrive.com", "filesite.xyz", "earn4files.com", "europeup.com", "mexa.sh", "upload.st", "mixloads.com", "fileup.cc", "nelion.me", "oxycloud.com", "ddl.to", "turbo.to", "hil.to", "udrop.net", "rocketshare.com", "uploadproper.com", "uploadproper.net", "uplod.org", "dfiles.eu", "filebonus.com", "filebonus.net", "megadl.fr", "upload4earn.com", "upload2win.com", "mon-partage.fr", "filedeluxe.com", "sora.io", "freshfile.pl", "1fichier.com", "dl4free.com", "megaup.net", "anonfile.com", "uploadkadeh.com", "douploads.com", "coolbytez.com", "gfycat.com", "indishare.me", "4downfiles.org", "backin.net", "filefox.cc", "sendit.cloud", "9xupload.me", "uploadbank.com", "up-4ever.com", "fileshd.net", "flexydrive.com", "hotlink.cc", "fileshark.pl", "uploads.to", "uploadify.net", "ausfile.com", "filesha.com", "upfiles.net", "upfile.mobi", "share.az", "drive.google.com", "erafile.com", "mystore.to", "littlebyte.net", "bdupload.info", "workupload.com", "wayupload.com", "cloud.mail.ru", "fileshareup.com", "usercloud.net", "daofile.com", "subyshare.com", "mexashare.com", "mx-sh.net", "uploadgig.com", "upload.af", "imagenetz.de", "katfile.com", "katfile.cloud", "katfile.online", "dl.free.fr", "getfile.pl", "keepshare.net", "myfiles.onl", "uploadserv.com", "uploading.site", "filedwon.info", "yandex.com", "down4files.com", "filespace.com", "filespace.pl", "uplod.it", "rapidu.net", "file.up09.com", "lunaticfiles.com", "filecad.com", "filesupload.org", "rapidrar.com", "rapidrar.cr", "pornfile.cz", "pinkfile.cz", "dinoshare.cz", "file-share.top", "pornoid.cz", "dailyuploads.net", "sharehost.eu", "tezfiles.com", "alfafile.net", "multiup.org", "filenuke.com", "file.al", "1f.al", "vidto.me", "filehost.pw", "turbobit.ru", "turb.to", "turb.cc", "sharesix.com", "sharesix.net", "swoopshare.com", "2shared.com", "fileupload.pw", "up07.net", "up07.me", "4shared.com", "adrive.com", "pan.baidu.com", "datei.to", "daten-hoster.de", "filehosting.org", "xtraupload.de", "depositfiles.com", "depositfiles.lt", "depositfiles.org", "dfiles.ru", "dfiles.com", "divshare.com", "easybytez.com", "easybytez.eu", "edisk.cz", "file-upload.net", "file-upload.com", "file-upload.org", "yadi.sk", "fastshare.cz", "fastshare.live", "fastshare.cloud", "filefactory.com", "share.vnn.vn", "yunpan.cn", "tropicshare.com", "inclouddrive.com", "fileflyer.com", "filerio.in", "up.4share.vn", "upfile.vn", "worldbytez.com", "files.mail.ru", "box.com", "uptobox.com", "uptobox.eu", "box.net", "sdilej.cz", "ex-load.com", "filesmonster.com", "filestore.to", "filestore.me", "filedropper.com", "free-uploading.com", "gamefront.com", "filefront.com", "gigapeta.com", "hitfile.net", "hitf.to", "hitf.cc", "htfl.net", "hostuje.net", "freefilehosting.net", "free.fr", "hyperfileshare.com", "leteckaposta.cz", "sharegadget.com", "mediafire.com", "movshare.net", "narod.ru", "narod.yandex.ru", "fboom.me", "fileboom.me", "sharerapid.cz", "rapidgator.net", "rg.to", "k2s.cc", "keep2s.cc", "keep2share.cc", "keep2share.com", "filepi.com", "rarefile.net", "rayfile.com", "rghost.net", "sendmyway.com", "clicknupload.com", "clicknupload.co", "clicknupload.me", "clicknupload.link", "clickndownload.link", "clicknupload.org", "clickndownload.org", "clicknupload.cfd", "clickndownload.cfd", "clicknupload.cc", "clicknupload.to", "clicknupload.club", "clicknupload.red", "clicknupload.click", "clicknupload.site", "clicknupload.online", "clicknupload.download", "clicknupload.vip", "clicknupload.space", "clickndownload.space", "clicknupload.one", "sharemods.com", "hostr.co", "sendspace.com", "sharecash.org", "share-links.biz", "shareflare.net", "stahovanizasms.cz", "turbobit.net", "turboupload.com", "uloz.to", "ulozto.net", "ulozto.sk", "ulozto.cz", "uloziste.com", "upload-il.net", "przeslij.net", "uploaded.to", "uploaded.net", "ul.to", "chayfile.com", "rockfile.co", "usaupload.net", "veehd.com", "videobb.com", "vip-file.com", "webshare.cz", "xdisk.cz", "yunfile.com", "filemarkets.com", "fileupup.com", "wikiupload.com", "uploadstube.de", "flyfiles.net", "prefiles.com", "hackerbox.org", "data.hu", "brupload.net", "uppit.com", "up.ht", "upx.nz", "downloadani.me", "filesabc.com", "extmatrix.com", "sendfiles.nl", "yourfilestore.com", "filebig.net", "file4safe.com", "filemac.com", "gboxes.com", "novafile.com", "longfiles.com", "bitupload.com", "indowebster.com", "superload.cz", "hellupload.com", "sendspace.pl", "fastshare.org", "filejoker.net", "sendurl.me", "filestore.com.ua", "rapidfileshare.net", "filedais.com", "nitroflare.com", "nitro.download", "up.top4top.net", "upload.ee", "shareplace.org", "uploadc.com", "mightyupload.com", "anysend.com", "upstore.net", "upsto.re", "speedy.sh", "salefiles.com", "datoid.cz", "streamfile.com", "filemoney.com", "uploadboy.com", "uploadboy.me", "speedshare.eu", "google.com", "google.be", "unlimitzone.com", "jumbofiles.org", "fshare.vn", "spaceforfiles.com", "up.media1fire.com", "dropbox.com", "redbunker.net", "mega.nz", "mega.co.nz", "storageserver.co.uk", "anafile.com", "sharerepo.com", "sfshare.se", "files.fm", "koofile.com", "doraupload.com", "upnito.sk", "vidoza.net", "intoupload.net", "lilfile.com", "down.fast-down.com", "zxcfiles.com", "ziddu.com", "kolombox.com", "zapfile.net", "faststore.org", "file.bz", "filescdn.com", "filescdn.net", "ortofiles.com", "dropapk.com", "dropapk.to", "tusfiles.net", "tusfiles.com", "uploadex.com", "userscloud.com", "solidfiles.com", "zippyshare.com", "xshare.eu", "wizupload.com", "vshare.io", "tikfile.com", "ninefile.com", "thefile.me", "oboom.com", "bayfiles.com", "vidzi.tv", "videoweed.es", "fileflares.com", "uploads.ws", "upl.me", "hellshare.cz", "hellshare.sk", "download.hellshare.sk", "download.hellshare.cz", "download.cz.hellshare.com", "hellshare.com", "anonfiles.com", "hellspy.cz", "hellspy.com", "stiahnito.sk", "wrzucajpliki.pl", "wupfile.com", "filesin.space", "frdl.to", "frdl.pw", "unibytes.com", "datafilehost.com", "ge.tt", "thevideo.me", "vidbull.com", "filehoot.com", "stagevu.com", "streamin.to", "temp-share.com", "rusfolder.com", "rodfile.com", "rioupload.com", "queenshare.com", "pobierz.to", "partage-facile.com", "grandshare.net", "ozofiles.com", "owndrives.com", "nowvideo.sx", "novamov.com", "nosupload.com", "myvdrive.com", "fileserving.com", "movpod.in", "mixturecloud.com", "minhateca.com.br", "megafileupload.com", "megafiles.us", "media4up.com", "mafiastorage.com", "load.to", "lafiles.com", "kumpulbagi.com", "kumpulbagi.id", "kingfiles.net", "kingfile.pl", "kb.simple-aja.info", "jeodrive.com", "ifolder.ru", "hulkload.com", "gorillavid.in", "go4up.com", "gigasize.com", "gettyfile.ru", "eyesfile.ca", "exoshare.com", "exclusiveloader.com", "exbit.net", "easy-share.com", "crocko.com", "divxpress.com", "dir50.net", "devilshare.net", "debrid.pl", "dailyfiles.net", "cloudyfiles.com", "cloudyfiles.org", "cloudtime.to", "cloudstor.es", "cloudsix.me", "cloudshares.net", "catshare.net", "bytewhale.com", "borncash.org", "bittfox.com", "bitshare.com", "bigfile.to", "bankupload.com", "avatarshare.com", "arabloads.net", "amonshare.com", "alltu.eu", "akafile.com", "aisfile.com", "acefile.net", "700files.com", "4upld.com", "expressleech.com", "4file.net", "2giga.link", "2downloadz.com", "ifile.it", "share-online.biz", "bezvadata.cz", "letsupload.co", "letsupload.cc", "egoshare.com", "datafile.com", "ncrypt.in", "magic4up.com", "ulozisko.sk", "firstplanet.eu", "multiload.cz", "bitster.cz", "therapide.com", "drop.me", "euroshare.eu", "lix.in", "superbshare.com", "filecloud.io", "ayefiles.com", "black-label.pro", "filesflash.com", "filesflash.net", "suprafiles.net", "suprafiles.co", "suprafiles.org", "stiahni.si", "suprafiles.me", "srfiles.com", "sfiles.me", "4up.me", "depfile.com", "depfile.us", "dipfile.com", "ssh.tf", "led.wf", "lan.wf", "adlink.wf", "click.tf", "ssh.yt", "yep.pm", "kyc.pm", "crazyshare.cc", "megarapid.cz", "axifile.com", "creafile.net", "cloudzilla.to", "uploadrocket.net", "usersfiles.com", "uplea.com", "datoteke.com", "uploadable.ch", "neodrive.co", "demo.ovh.eu", "filesin.com", "fileswap.com", "junocloud.me", "gulfup.com", "hexupload.com", "secureupload.eu", "hugefiles.net", "jumbofiles.com", "letitbit.net", "lolabits.es", "nowdownload.ch", "openfile.ru", "radicalshare.com", "remixshare.com", "storefiles.co", "oload.tv", "oload.stream", "oload.net", "openload.co", "openload.io", "toutbox.fr", "uploadbaz.com", "uploadingit.com", "uploading.com", "verzend.be", "vidplay.net", "vidxden.com", "xfileload.com", "warped.co", "xkeepfile.com", "abelhas.pt", "uploadspace.pl", "allmyvideos.net", "uploads.xxx", "netkups.com", "nekaka.com", "vidspot.net", "myupload.dk", "muchshare.net", "loudupload.net", "idup.in", "hulkshare.com", "goldbytez.com", "filesmelt.com", "fileband.com", "uloz.cz", "secured.in", "rapidfilehost.com", "fileover.net", "fileinz.com", "linksave.in", "seenupload.com", "sangfile.com", "filepost.com", "fp.io", "sharingmaster.com", "24uploading.com", "storagon.com", "sanshare.com", "filestorm.to", "uploadnet.co", "180upload.com", "rapidsonic.com", "fileparadox.com", "4upfiles.com", "geupload.com", "lenfile.com", "fileparadox.in", "uploadhero.co", "uploadhero.com", "newfileland.com", "quickshare.cz", "elffiles.com", "netload.in", "netload.me", "movreel.com", "migahost.com", "krotix.net", "jumbofile.net", "edoc.com", "cramit.in", "cramitin.net", "freakshare.com", "burnupload.com", "burnupload.ihiphop.com", "freakshare.net", "daj.to", "bl.st", "2drive.net", "ryushare.com", "crisshare.com", "tufiles.ru", "uncapped-downloads.com", "sockshare.com", "ddlstorage.com", "dataport.cz", "dizzcloud.com", "sharebeast.com", "stahovadlo.cz", "shared.com", "storage.to", "putlocker.com", "lumfile.com", "lumfile.se", "lumfile.eu", "firedrive.com", "fileshare.in.ua", "filecore.co.nz", "filecore.co", "iskladka.cz", "file-rack.com", "fast-load.net", "subory.sk", "bigandfree.com", "fileop.com", "mujsoubor.cz", "sendfile.to", "superfastfile.com", "quickyshare.com", "duckload.com", "uploadstore.net", "meinupload.com", "dualshare.com", "2xupload.to", "2xupload.de", "oxedion.com", "uploadline.com", "dll.bz", "movieshare.in", "milledrive.com", "quickupload.net", "safelink.in", "metadivx.com", "divxlink.com", "uploadrack.com", "teradepot.com", "dataup.to", "upit.to", "driveway.com", "eatlime.com", "a2zuploads.com", "friendlyfiles.net", "flyfile.us", "speedyshare.com", "uploadspace.eu", "keepfile.com", "piggyshare.com", "uplly.com", "filecrown.com", "6giga.com", "uploadjockey.com", "bluehost.to", "filegu.ru", "filebase.to", "up-file.com", "xvideos.com", "ufox.com", "filebling.com", "loaded.it", "uploadcell.com", "uploadshare.cz", "mangoshare.com", "filestab.com", "crazyupload.com", "gaiafile.com", "sharejunky.com", "fileho.com", "bigfile.in", "bigshare.eu", "dahosting.org", "digisofts.net", "file4save.com", "filechip.com", "filescloud.com", "saveqube.com", "turboshare.de", "z-upload.com", "youshare.com", "jiffyupload.com", "gigeshare.com", "datenklo.net", "upload.dj", "loadfiles.in", "dsfileshare.com", "sharesimple.net", "4files.net", "wooupload.com", "odsiebie.com", "filenavi.com", "3oof.com", "meshwaar.com", "maxupload.com", "share.cx", "atserver.eu", "hotfiles.ws", "esnips.com", "tuxfile.com", "file2upload.net", "turboshare.com", "rarhost.com", "isharehd.com", "i741.com", "dataup.de", "fofly.com", "shareonall.com", "sexuploader.com", "megaupload.com", "megavideo.com", "megaporn.com", "megarotic.com", "uploadhyper.com", "filespawn.com", "caizzii.com", "volnyweb.cz", "usershare.net", "filescash.net", "metahyper.com", "combozip.com", "x7.to", "uploadbox.com", "enterupload.com", "flyupload.com", "filepoint.de", "mystream.to", "x-fs.com", "shareator.com", "srapid.eu", "sosame.cz", "filesdump.com", "2-klicks.de", "uploking.com", "silofiles.com", "upfile.in", "filehook.com", "uploadking.com", "uploadhere.com", "kewlshare.com", "rapidable.com", "uploadwaste.com", "filemup.com", "filesonic.com", "sharingmatrix.com", "fileserve.com", "wupload.com", "skipfile.com", "smartuploader.com", "storeandserve.com", "mountfile.com", "transitfiles.com", "uploadstation.com", "filejungle.com", "shareshared.com", "save.am", "petandrive.com", "file2box.com", "flyshare.cz", "yabadaba.ru", "cloudcache.cc", "yourfilehost.com", "jakfile.com", "kickload.com", "pyramidfiles.com", "refile.net", "zshare.net", "ddlani.me", "ddlanime.com", "ftp2share.com", "fooget.com", "rapidhide.com", "gotupload.com", "mooload.com", "zupload.com", "mytempdir.com", "onionshare.com", "stahnu.to", "oron.com", "badongo.com", "filereactor.com", "filegaze.com", "4bytez.com", "1hostclick.com", "anonstream.com", "batshare.com", "bitroad.net", "brontofile.com", "cloudnxt.net", "cloudnator.com", "shragle.com", "filesfrog.net", "coolshare.cz", "dotavi.com", "ezyfile.net", "file-bit.net", "filecosy.com", "fileduct.com", "fileduct.net", "filefat.com", "filelaser.com", "filemashine.com", "fileserver.cc", "filetechnology.com", "fireuploads.net", "gigfiles.net", "holderfile.com", "ihostia.com", "k2files.com", "mojofile.com", "ovfile.com", "qshare.com", "shafiles.me", "sharefilehost.com", "shareupload.com", "stahuj.to", "ugotfile.com", "uploadboost.com", "fileom.com", "vidhog.com", "xfileshare.eu", "bzlink.us", "bulletupload.com", "bloggerarticles.com", "mojedata.sk", "sharpfile.com", "upgrand.com", "nasdilej.cz", "mediatack.cz", "share-it.to", "primeupload.com", "filebeer.info", "baberepublic", "xtu.me", "sharebase.de", "luckyshare.net", "filerobo.com", "filevelocity.com", "filezpro.com", "file4sharing.com", "cing.be", "ufile.eu", "pigsonic.com", "fileupped.com", "sharerun.com", "filesaur.com", "rapidslnare.com", "bestsharing.com", "savefiles.net", "file2share.biz", "filecache.de", "monsteruploads.eu", "b9bb.com", "aiotool.net", "jamber.info", "megaftp.com", "desiupload.net", "file27.com", "yastorage.com", "filehost.ws", "copyload.com", "venusfile.com", "aieshare.com", "terafile.co", "terafile.com", "fileza.net", "filerose.com", "squillion.com", "fileprohost.com", "bitbonus.com", "warserver.cz", "uload.to", "sharedbit.net", "megaload.it", "filewinds.com", "uploadcore.com", "syfiles.com", "eyesfile.com", "hotfile.com", "superupl.com", "oteupload.com", "henchfile.com", "filegag.com", "filedefend.com", "share-rapid.com", "rapids.cz", "share-credit.cz", "share-central.cz", "share-ms.cz", "share-net.cz", "srapid.cz", "share-rapid.cz", "megabitshare.com", "cloudzer.com", "asfile.com", "cloudzer.net", "clz.to", "extabit.com", "247upload.com", "2download.de", "4fastfile.com", "asixfiles.com", "berofile.com", "bigupload.com", "cepzo.com", "clouds.to", "cobrashare.sk", "coraldrive.net", "cyberlocker.ch", "czshare.com", "darkport.org", "dark-uploads.com", "davvas.com", "enigmashare.com", "erofly.cz", "fastsonic.net", "filebox.com", "filecity.net", "filedap.com", "filedino.com", "filedownloads.org", "filefolks.com", "fileking.co", "filemates.com", "files.to", "files2k.eu", "filesector.cc", "filesega.com", "filesend.net", "filestay.com", "filestrum.com", "fileuplo.de", "forunesia.com", "freeuploads.fr", "uploa.dk", "getthebit.com", "getzilla.net", "goldfile.eu", "good.com", "grupload.com", "hellfile.com", "hipfile.com", "hitfile.com", "hulkfile.eu", "duckfile.net", "i-filez.com", "ifile.ws", "kupload.org", "packupload.com", "lemuploads.com", "limelinx.com", "maxshare.pl", "megarelease.org", "megashares.com", "megashare.com", "minus.com", "mlfat4arab.com", "multishare.cz", "nirafile.com", "ok2upload.com", "peejeshare.com", "premiuns.org", "przeklej.net", "qkup.net", "rapidupload.sk", "rockdizfile.com", "rocketfile.net", "share-now.net", "share76.com", "sharebees.com", "sharefiles.co", "sharefiles.com", "slingfile.com", "sms4file.com", "space4file.com", "tigershare.net", "toucansharing.com", "ubuntuone.com", "unextfiles.com", "upaj.pl", "upfile.biz", "uploadbin.net", "uploadic.com", "uploadinc.com", "uploading4u.eu", "uploadjet.net", "uploadorb.com", "upthe.net", "uptorch.com", "vidbox.yt", "videozer.com", "vreer.com", "wallobit.com", "zooupload.com", "privatefiles.com", "xerver.co", "billionuploads.com", "rapidshare.com", "rapidshare.ru", "4savefile.com", "dodane.pl", "dotsemper.com", "egofiles.com", "epicshare.net", "fiberupload.net", "filemonkey.in", "filemonster.net", "filepom.com", "filesbb.com", "filevice.com", "gigaup.fr", "isavelink.com", "loombo.com", "megafiles.se", "migupload.com", "mydisc.net", "nitrobits.com", "potload.com", "redload.net", "shareprofi.com", "sharesuper.info", "sinhro.net", "speedfile.cz", "speedshare.org", "storage.novoro.net", "swankshare.com", "swatupload.com", "upafile.com", "uploadmachine.com", "uploadsat.com", "upshared.com", "usefile.com", "yourfiles.to", "zomgupload.com", "ultramegabit.com", "uploadto.us", "inafile.com", "vodlocker.com", "megairon.net"]);
+
+function hostMatches(hostname) {
+  if (!hostname) return false;
+  hostname = hostname.toLowerCase();
+  // Check hostname and its suffixes against set.
+  // e.g. sub.a.example.com -> sub.a.example.com, a.example.com, example.com
+  const parts = hostname.split('.').filter(Boolean);
+  for (let i = 0; i < parts.length; i++) {
+    const suf = parts.slice(i).join('.');
+    if (HOSTS.has(suf)) return true;
+  }
+  return false;
+}
+
+function isRelevant(details) {
+  try {
+    const u = new URL(details.url);
+    return hostMatches(u.hostname);
+  } catch (e) {
+    return false;
+  }
+}
+
+
+// Match only Linkchecker share hosts. This keeps webRequest access scoped to
+// the active + obsolete host database instead of observing every website.
+const HOST_MATCH_PATTERNS = (() => {
+  const minimal = Array.from(HOSTS).filter((host) => {
+    const parts = host.split(".");
+    for (let i = 1; i < parts.length; i++) {
+      if (HOSTS.has(parts.slice(i).join("."))) return false;
+    }
+    return true;
+  });
+  return minimal.map((host) =>
+    host.includes(".") ? `*://*.${host}/*` : `*://${host}/*`
+  );
+})();
+
+const tabState = new Map(); // tabId -> {active:number,last:number}
+
+function getState(tabId) {
+  let st = tabState.get(tabId);
+  if (!st) {
+    st = { active: 0, last: 0 };
+    tabState.set(tabId, st);
+  }
+  return st;
+}
+
+function bump(tabId) {
+  const st = getState(tabId);
+  st.last = Date.now();
+}
+
+browser.webRequest.onBeforeRequest.addListener(
+  (details) => {
+    if (details.tabId < 0) return;
+    if (!isRelevant(details)) return;
+    const st = getState(details.tabId);
+    st.active = (st.active || 0) + 1;
+    st.last = Date.now();
+  },
+  { urls: HOST_MATCH_PATTERNS }
+);
+
+function onDone(details) {
+  if (details.tabId < 0) return;
+  if (!isRelevant(details)) return;
+  const st = getState(details.tabId);
+  st.active = Math.max(0, (st.active || 0) - 1);
+  st.last = Date.now();
+}
+
+browser.webRequest.onCompleted.addListener(onDone, { urls: HOST_MATCH_PATTERNS });
+browser.webRequest.onErrorOccurred.addListener(onDone, { urls: HOST_MATCH_PATTERNS });
+
+// Cleanup when tab closes
+if (browser.tabs && browser.tabs.onRemoved) {
+  browser.tabs.onRemoved.addListener((tabId) => {
+    tabState.delete(tabId);
+  });
+}
+
+browser.runtime.onMessage.addListener((msg, sender) => {
+  if (!msg || msg.cmd !== 'wmt_get_lc_idle') return;
+  const tabId = sender && sender.tab ? sender.tab.id : -1;
+  const quietMs = (msg.quietMs && Number.isFinite(msg.quietMs)) ? msg.quietMs : QUIET_DEFAULT_MS;
+  if (tabId < 0) return Promise.resolve({ idle: true, active: 0, ageMs: 0 });
+  const st = tabState.get(tabId);
+  if (!st) return Promise.resolve({ idle: true, active: 0, ageMs: 0 });
+  const now = Date.now();
+  const ageMs = st.last ? (now - st.last) : 0;
+  const idle = (st.active === 0) && (ageMs >= quietMs);
+  return Promise.resolve({ idle, active: st.active || 0, ageMs });
+});

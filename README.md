@@ -2,45 +2,58 @@
 
 Firefox WebExtension for moderators of **Warforum** (phpBB).
 
-- Development build: **2.0.2 (Public Beta / AMO preparation)**
-- Manifest: Firefox WebExtension Manifest V2
-- Minimum Firefox version: 140.0
-- Add-on ID: `wmt-rebuild-010@warforum.xyz`
-- Supported origins: `https://warforum.xyz/` and `https://www.warforum.xyz/`
+**Current development build:** 2.0.2 (Public Beta)  
+**Distribution:** Mozilla AMO, self-distributed / unlisted  
+**Minimum Firefox version:** 140.0  
+**Add-on ID:** `wmt-rebuild-010@warforum.xyz`
 
-## Features
+## What it does
 
-- Linkchecker-aware dead-link cleanup.
-- Post editing and cleanup.
-- Selection of empty or dead-link-only posts in the MODCP topic-split interface.
-- Topic moving and splitting.
+WMT assists Warforum moderators with:
 
-## Updates
+- collecting and replacing dead links marked by Linkchecker;
+- editing and cleaning posts;
+- selecting empty or dead-link-only posts in the MODCP topic-split interface;
+- moving and splitting topics.
 
-The stable self-distribution update manifest is:
+The add-on runs on `https://warforum.xyz/` and `https://www.warforum.xyz/`.
 
-`https://raw.githubusercontent.com/Halvar666/war-mod-tools/main/updates.json`
+## Privacy and network behavior
 
-It is intentionally empty until the first Mozilla-signed self-distributed update is ready. Do not change the add-on ID or update-manifest URL after distributing the signed build.
+See [PRIVACY.md](PRIVACY.md).
+
+In short: WMT reads the relevant Warforum page content to perform moderator-requested operations and sends changes back to the same Warforum origin using the browser's existing authenticated session. It does not send post content to the WMT developer or to a separate analytics service.
+
+The background script observes request lifecycle events only for the share-host list embedded from W.A.R. Links Checker Premium (active and obsolete hosts). It keeps only per-tab counters and timestamps in memory; it does not store request URLs or bodies. Moderator templates and preferences are stored locally in the Warforum origin's `localStorage`; see [PRIVACY.md](PRIVACY.md).
 
 ## Build
 
 Requirements: Python 3 and `zip`.
 
+From the repository root:
+
 ```sh
 bash scripts/build.sh
 ```
 
-The build script writes `dist/WMT_2.0.2_AMO_Prep.xpi`.
+The XPI is written to `dist/WMT_2.0.2_AMO_Prep.xpi`.
 
-## Privacy
+## Self-distribution and updates
 
-See [PRIVACY.md](PRIVACY.md) for the data-handling summary and [AMO_SUBMISSION.md](AMO_SUBMISSION.md) for signing and update instructions.
+The add-on is intended for **unlisted/self-distributed signing through Mozilla AMO**. It is not intended to appear in the public AMO catalogue.
+
+The stable update manifest URL is:
+
+`https://raw.githubusercontent.com/Halvar666/war-mod-tools/main/updates.json`
+
+`updates.json` is initially empty. When a later version is signed, add its version, public signed-XPI URL, and SHA-256 hash to that file. Do not change the add-on ID or update-manifest URL after distributing the signed build.
+
+The repository must remain public for Firefox clients to retrieve the update manifest and public XPI files without authentication.
 
 ## Project lineage
 
-WMT is a WebExtension port of the War Mod Tools userscript lineage. The original userscript lineage is credited to **dicky kitty**.
+WMT is a WebExtension port of the War Mod Tools userscript lineage, retaining the established Warforum moderation workflow. The original userscript lineage is credited to **dicky kitty**.
 
 ## License
 
-No license is declared yet. The original userscript licensing terms and the rights to this derivative must be confirmed before assigning a license or granting third-party reuse rights.
+No new license is declared in this repository yet. The original userscript's licensing terms and attribution requirements must be confirmed before assigning a license or granting third-party reuse rights.
