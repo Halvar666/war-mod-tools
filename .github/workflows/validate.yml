@@ -1,0 +1,40 @@
+name: Validate Firefox add-on
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Mozilla web-ext lint
+        run: npx --yes web-ext@10.6.0 lint --source-dir . --output json
+
+      - name: Build XPI
+        run: |
+          bash scripts/build.sh
+          sha256sum dist/WMT_2.0.2_AMO_Prep.xpi > dist/SHA256SUMS.txt
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WMT-2.0.2-validation-build
+          path: |
+            dist/WMT_2.0.2_AMO_Prep.xpi
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
