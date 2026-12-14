@@ -1,7 +1,19 @@
 {
   "addons": {
     "wmt-rebuild-010@warforum.xyz": {
-      "updates": []
+      "updates": [
+        {
+          "version": "2.0.2",
+          "update_link": "https://github.com/Halvar666/war-mod-tools/releases/download/v2.0.2/WMT_2.0.2.xpi",
+          "update_hash": "sha256:1b1be5de65fa2c83ac7919a1eed57cb9a5152c13ec2e3847c5a590e22d1d0c9f",
+          "update_info_url": "https://github.com/Halvar666/war-mod-tools/releases/tag/v2.0.2",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
+        }
+      ]
     }
   }
 }
