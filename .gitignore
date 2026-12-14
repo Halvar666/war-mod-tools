@@ -1,0 +1,7 @@
+# Local build artifacts
+dist/
+*.xpi
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
