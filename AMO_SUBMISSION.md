@@ -22,13 +22,19 @@
 
 No license has been assigned in this repository. Do not select an open-source license in AMO until the licensing terms of the original WMT 1.1.7 userscript and the rights to this derivative have been confirmed. If those terms cannot be confirmed, discuss the appropriate rights/attribution with the original author before public release.
 
+## Validation status
+
+The GitHub Actions validation workflow builds the XPI, checks that two consecutive builds have the same SHA-256, and runs Mozilla `web-ext lint` 10.6.0 against the packaged XPI using the self-distribution mode.
+
+Latest result: **0 errors, 0 notices, 1 warning**. The remaining warning concerns Firefox for Android: the manifest's general minimum version is 140.0, while Android support for `data_collection_permissions` starts at Firefox 142. Desktop Firefox 140.0+ is unaffected. Android compatibility has not been separately tested.
+
 ## Before submitting
 
-1. Create the public GitHub repository `Halvar666/war-mod-tools`.
-2. Push this repository's contents to its `main` branch.
-3. Confirm that `updates.json` is publicly reachable over HTTPS.
-4. Upload `dist/WMT_2.0.2_AMO_Prep.xpi` to AMO and choose **On your own**.
-5. Review the AMO validator output and address any warnings before distributing the signed XPI.
+1. Sign in to the AMO Developer Hub and accept the updated Firefox Add-on Distribution Agreement if prompted (effective December 1, 2026).
+2. Confirm that `updates.json` is publicly reachable over HTTPS.
+3. Upload `dist/WMT_2.0.2_AMO_Prep.xpi` and choose **On your own** (unlisted / self-distribution), not the public listing or enterprise channel.
+4. Review the AMO server-side validation result and resolve any new errors or policy flags.
+5. Distribute only the Mozilla-signed XPI. Do not distribute the unsigned preparation build.
 6. After a later version is signed, add its signed-XPI URL and SHA-256 hash to `updates.json`.
 
 ## Update-manifest format for future versions
