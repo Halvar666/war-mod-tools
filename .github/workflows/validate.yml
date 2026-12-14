@@ -24,6 +24,13 @@ jobs:
       - name: Build XPI
         run: bash scripts/build.sh
 
+      - name: Verify reproducible build
+        run: |
+          first="$(sha256sum dist/WMT_2.0.2_AMO_Prep.xpi | cut -d' ' -f1)"
+          bash scripts/build.sh
+          second="$(sha256sum dist/WMT_2.0.2_AMO_Prep.xpi | cut -d' ' -f1)"
+          test "$first" = "$second"
+
       - name: Prepare lint package
         run: |
           mkdir -p .ci/extension
