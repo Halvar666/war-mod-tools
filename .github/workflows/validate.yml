@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
 
@@ -37,13 +37,13 @@ jobs:
           unzip -q dist/WMT_2.0.2_AMO_Prep.xpi -d .ci/extension
 
       - name: Run Mozilla web-ext lint
-        run: npx --yes web-ext@10.6.0 lint --source-dir .ci/extension --self-hosted --output json
+        run: npx --yes web-ext@10.10.0 lint --source-dir .ci/extension --self-hosted --output json
 
       - name: Write checksum
         run: sha256sum dist/WMT_2.0.2_AMO_Prep.xpi > dist/SHA256SUMS.txt
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: WMT-2.0.2-validation-build
           path: |
