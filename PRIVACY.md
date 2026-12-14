@@ -16,7 +16,7 @@ WMT does not send post content, account details, or browsing history to the WMT 
 
 The background script observes request lifecycle events for the share-host list derived from W.A.R. Links Checker Premium, including active and obsolete hosts. It uses only the tab identifier, an active-request counter, and the time of the last matching event to estimate when Linkchecker activity has become idle.
 
-It does not read or store request bodies, response bodies, passwords, cookies, or full request URLs. The activity counters are held in memory and are discarded when the tab is closed or the browser session ends.
+It reads each matching request URL transiently only to extract its hostname for whitelist matching; it does not retain or transmit the full URL. It does not read or store request bodies, response bodies, passwords, or cookies. The activity counters are held in memory and are discarded when the tab is closed or the browser session ends.
 
 ## Firefox data-collection declaration
 
