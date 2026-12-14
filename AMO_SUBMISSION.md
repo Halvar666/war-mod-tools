@@ -24,7 +24,7 @@ No license has been assigned in this repository. Do not select an open-source li
 
 ## Validation status
 
-The GitHub Actions validation workflow builds the XPI, checks that two consecutive builds have the same SHA-256, and runs Mozilla `web-ext lint` 10.6.0 against the packaged XPI using the self-distribution mode.
+The GitHub Actions validation workflow builds the XPI, checks that two consecutive builds have the same SHA-256, and runs Mozilla `web-ext lint` 10.10.0 against the packaged XPI using the self-distribution mode.
 
 Latest result: **0 errors, 0 notices, 1 warning**. The remaining warning concerns Firefox for Android: the manifest's general minimum version is 140.0, while Android support for `data_collection_permissions` starts at Firefox 142. Desktop Firefox 140.0+ is unaffected. Android compatibility has not been separately tested.
 
