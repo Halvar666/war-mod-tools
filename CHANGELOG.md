@@ -5,6 +5,7 @@
 - Replaced dynamic UI text assignments through `innerHTML` with `textContent` or form-control `value` where appropriate.
 - Added automated build and Mozilla web-ext lint validation in GitHub Actions.
 - Normalized archive timestamps to make XPI builds reproducible.
+- Clarified that Linkchecker request URLs are inspected transiently for hostnames but not retained or transmitted.
 
 - Prepared the Firefox manifest for Mozilla AMO unlisted/self-distribution.
 - Preserved the existing Gecko add-on ID.
