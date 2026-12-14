@@ -1,4 +1,5 @@
 # Local build artifacts
+.ci/
 dist/
 *.xpi
 
